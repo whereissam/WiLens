@@ -135,6 +135,7 @@ From the full security audit (2026-10-12, report in `~/security-audit-skill/WiLe
 - [x] Redact the password from `Debug` output; reveal hidden bidi / zero-width characters in SSIDs.
 - [x] Drop `'unsafe-inline'` from the production CSP (kept in `devCsp`).
 - [x] CI: read-only tokens by default, SHA-pinned actions, release-only write jobs, `video/` audited.
+- [x] Cleared the `bun audit` and `cargo audit` failures that were blocking CI. 2026-12-25, `chore/deps-2026-12`: merged the open Dependabot updates together, raised the root `vite` override (it held the lockfile at 8.3.1), added overrides for `css-select`/`css-what`/`domutils` in `web/` and `semver` in `video/`, and patched `cookie` and `url` in `src-tauri/Cargo.lock`.
 - [x] Release checksums; macOS workflow ready to sign and notarize once secrets exist.
 
 ## Phase 9: Share a Network (done)
