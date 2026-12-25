@@ -15,18 +15,18 @@
     "release:dmg": "cargo tauri build && cp \"$(ls -t src-tauri/target/release/bundle/dmg/WiLens_*_aarch64.dmg | head -1)\" src-tauri/target/release/bundle/dmg/WiLens.dmg && echo 'Built src-tauri/target/release/bundle/dmg/WiLens.dmg'"
   },
   "dependencies": {
-    "@tauri-apps/api": "^2.12.2",
+    "@tauri-apps/api": "^2.13.0",
     "@zxing/browser": "^0.2.1",
-    "@zxing/library": "0.21.3"
+    "@zxing/library": "0.23.0"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2",
     "typescript": "^7.0.2",
-    "vite": "^8.3.4",
-    "vitest": "^5.0.3"
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   },
   "overrides": {
-    "vite": "^8",
+    "vite": "^8.4.4",
     "esbuild": ">=0.28.1",
     "picomatch": ">=4.0.4",
     "source-map-js": ">=1.2.2"

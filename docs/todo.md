@@ -135,6 +135,7 @@ From the full security audit (2026-10-12, report in `~/security-audit-skill/WiLe
 - [x] Redact the password from `Debug` output; reveal hidden bidi / zero-width characters in SSIDs.
 - [x] Drop `'unsafe-inline'` from the production CSP (kept in `devCsp`).
 - [x] CI: read-only tokens by default, SHA-pinned actions, release-only write jobs, `video/` audited.
+- [x] Cleared the `bun audit` and `cargo audit` failures that were blocking CI. 2026-12-25, `chore/deps-2026-12`: merged the open Dependabot updates together, raised the root `vite` override (it held the lockfile at 8.3.1), added overrides for `css-select`/`css-what`/`domutils` in `web/` and `semver` in `video/`, and patched `cookie` and `url` in `src-tauri/Cargo.lock`.
 - [x] Release checksums; macOS workflow ready to sign and notarize once secrets exist.
 
 ## Phase 9: Share a Network (done)
@@ -203,6 +204,8 @@ Several behaviors depend on the OS and can't be proven in CI.
 - [ ] Windows: replace `netsh` with the Native Wifi API (`WlanSetProfile`, `WlanConnect`) for non-localized results and literal profile names.
 - [ ] macOS: handle hidden networks explicitly (`includeHidden` scan plus a clearer "not found" message).
 - [ ] Explain common failures in plain language (wrong password, network out of range, enterprise network not supported).
+- [x] macOS: a correct password failed with `tmpErr` and "Check that the password is correct". 2026-11-04, `fix/corewlan-join-scan`: `wifi.rs` tries the strongest matching access point first, rescans and moves to the next one after an associate error, logs the CoreWLAN error code and the access point's channel/band/signal, and only blames the password for authentication errors.
+- [ ] macOS: confirm on the network that failed (`608`) that the join now works; if not, the log now names the error code and access point to go on.
 
 ## Phase 14: Share Improvements
 
